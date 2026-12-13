@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Harshitaa M S | AI Engineer</title>
+<meta name="description" content="Harshitaa M S, AI Engineer building AI agents, multi-agent systems and RAG pipelines with Python and LLMs." />
+<meta property="og:title" content="Harshitaa M S | AI Engineer" />
+<meta property="og:description" content="Building AI agents and multi-agent systems that run real workflows." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg: #0a0a12;
+    --bg-2: #0c1016;
+    --card: #10151d;
+    --card-hover: #141b25;
+    --border: #1e2633;
+    --text: #e8edf3;
+    --muted: #8b96a8;
+    --dim: #5c6677;
+    --accent: #a78bfa;
+    --accent-2: #7c3aed;
+    --accent-soft: rgba(139, 92, 246, 0.12);
+    --mono: "JetBrains Mono", ui-monospace, monospace;
+    --sans: "Inter", system-ui, -apple-system, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  a { color: inherit; text-decoration: none; }
+  .container { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+
+  /* background grid */
+  body::before {
+    content: "";
+    position: fixed; inset: 0;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+    background-size: 56px 56px;
+    mask-image: radial-gradient(ellipse at 50% 0%, black 20%, transparent 70%);
+    pointer-events: none; z-index: -1;
+  }
+
+  /* nav */
+  nav {
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(10, 10, 18, 0.75);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-inner { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+  .logo { font-weight: 700; font-size: 18px; letter-spacing: -0.02em; }
+  .logo span { color: var(--accent); }
+  .nav-links { display: flex; gap: 28px; list-style: none; }
+  .nav-links a { font-size: 14px; color: var(--muted); transition: color .2s; }
+  .nav-links a:hover { color: var(--text); }
+  .menu-btn { display: none; background: none; border: 1px solid var(--border); color: var(--text); padding: 6px 10px; border-radius: 6px; font-size: 14px; cursor: pointer; }
+
+  /* hero */
+  .hero { padding: 130px 24px 110px; }
+  .status {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-family: var(--mono); font-size: 12px; color: var(--accent);
+    border: 1px solid rgba(139,92,246,0.35); background: var(--accent-soft);
+    padding: 6px 12px; border-radius: 999px; margin-bottom: 28px;
+  }
+  .status .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 10px var(--accent); animation: pulse 2s infinite; }
+  @keyframes pulse { 50% { opacity: .35; } }
+  h1 { max-width: 820px; font-size: clamp(42px, 7vw, 80px); line-height: 1.05; letter-spacing: -0.035em; font-weight: 800; }
+  h1 .grad { background: linear-gradient(90deg, #c4b5fd, #8b5cf6); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .hero p.lead { margin-top: 24px; font-size: 19px; color: var(--muted); max-width: 600px; }
+  .cta { display: flex; gap: 14px; margin-top: 36px; flex-wrap: wrap; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 12px 22px; border-radius: 10px; font-weight: 600; font-size: 15px;
+    transition: transform .15s, background .2s, border-color .2s;
+  }
+  .btn:hover { transform: translateY(-2px); }
+  .btn-primary { background: linear-gradient(135deg, #8b5cf6, #7c3aed); color: #fff; box-shadow: 0 10px 30px -10px rgba(139,92,246,0.6); }
+  .btn-primary:hover { background: linear-gradient(135deg, #a78bfa, #8b5cf6); }
+  .btn-ghost { border: 1px solid var(--border); color: var(--text); }
+  .btn-ghost:hover { border-color: var(--accent); }
+
+
+  /* sections */
+  section { padding: 96px 0; border-top: 1px solid var(--border); }
+  .eyebrow { font-family: var(--mono); font-size: 13px; color: var(--accent); margin-bottom: 14px; }
+  h2 { font-size: clamp(30px, 4vw, 44px); letter-spacing: -0.03em; line-height: 1.15; font-weight: 700; }
+  .sub { color: var(--muted); font-size: 17px; margin-top: 16px; max-width: 620px; }
+
+  /* about */
+  .about-grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: 56px; margin-top: 48px; }
+  .about-grid p { color: var(--muted); font-size: 17px; margin-bottom: 18px; }
+  .about-grid p strong { color: var(--text); font-weight: 600; }
+  .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .stat { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 24px; }
+  .stat b { display: block; font-size: 34px; font-weight: 700; letter-spacing: -0.03em; color: var(--accent); }
+  .stat small { color: var(--muted); font-size: 14px; }
+
+  /* skills */
+  .skills-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 48px; }
+  .skill-card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 26px; transition: border-color .2s, background .2s; }
+  .skill-card:hover { border-color: rgba(139,92,246,0.5); background: var(--card-hover); }
+  .skill-card h3 { font-size: 16px; font-weight: 600; margin-bottom: 14px; display: flex; align-items: center; gap: 10px; }
+  .skill-card h3 .idx { font-family: var(--mono); font-size: 12px; color: var(--accent); }
+  .tags { display: flex; flex-wrap: wrap; gap: 8px; }
+  .tag { font-size: 13px; color: var(--muted); background: var(--bg-2); border: 1px solid var(--border); padding: 4px 10px; border-radius: 6px; }
+
+  /* experience */
+  .timeline { margin-top: 48px; position: relative; }
+  .timeline::before { content: ""; position: absolute; left: 7px; top: 8px; bottom: 8px; width: 1px; background: var(--border); }
+  .job { position: relative; padding-left: 44px; margin-bottom: 44px; }
+  .job:last-child { margin-bottom: 0; }
+  .job::before { content: ""; position: absolute; left: 0; top: 8px; width: 15px; height: 15px; border-radius: 50%; background: var(--bg); border: 2px solid var(--dim); }
+  .job.current::before { border-color: var(--accent); box-shadow: 0 0 0 4px var(--accent-soft); }
+  .job-head { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px; }
+  .job h3 { font-size: 20px; font-weight: 600; }
+  .job h3 span { color: var(--accent); font-weight: 500; }
+  .job .when { font-family: var(--mono); font-size: 13px; color: var(--dim); }
+  .job ul { margin-top: 14px; list-style: none; }
+  .job li { color: var(--muted); padding-left: 20px; position: relative; margin-bottom: 10px; }
+  .job li::before { content: "→"; position: absolute; left: 0; color: var(--accent); font-size: 13px; top: 2px; }
+  .job .featured { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 26px; margin-top: 14px; }
+  .job .featured .tags { margin-top: 18px; }
+
+  /* projects */
+  .projects-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 48px; }
+  .project {
+    background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 28px;
+    display: flex; flex-direction: column; transition: transform .2s, border-color .2s;
+  }
+  .project:hover { transform: translateY(-4px); border-color: rgba(139,92,246,0.5); }
+  .project .kind { font-family: var(--mono); font-size: 12px; color: var(--accent); margin-bottom: 18px; }
+  .project h3 { font-size: 20px; font-weight: 600; margin-bottom: 12px; }
+  .project p { color: var(--muted); font-size: 15px; flex: 1; }
+  .project .tags { margin-top: 20px; }
+  .project .link { margin-top: 22px; font-size: 14px; font-weight: 600; color: var(--accent); }
+
+  /* certs */
+  .cert-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 48px; }
+  .cert-box { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 28px; }
+  .cert-box h3 { font-size: 13px; font-family: var(--mono); color: var(--accent); font-weight: 500; margin-bottom: 18px; text-transform: uppercase; letter-spacing: .08em; }
+  .cert-item { display: flex; gap: 14px; padding: 12px 0; border-bottom: 1px solid var(--border); }
+  .cert-item:last-child { border-bottom: none; padding-bottom: 0; }
+  .cert-item .ic { flex-shrink: 0; width: 34px; height: 34px; border-radius: 8px; background: var(--accent-soft); color: var(--accent); display: grid; place-items: center; font-size: 15px; }
+  .cert-item b { display: block; font-weight: 600; font-size: 15px; }
+  .cert-item small { color: var(--muted); font-size: 13px; }
+
+  /* contact */
+  .contact { text-align: center; padding: 120px 0; }
+  .contact h2 { font-size: clamp(34px, 5vw, 56px); }
+  .contact .sub { margin: 18px auto 0; }
+  .contact .cta { justify-content: center; }
+  .contact .mail { display: inline-block; margin-top: 28px; font-family: var(--mono); color: var(--accent); font-size: 15px; }
+
+  footer { border-top: 1px solid var(--border); padding: 28px 0; }
+  footer .container { display: flex; justify-content: space-between; color: var(--dim); font-size: 13px; flex-wrap: wrap; gap: 8px; }
+
+  /* reveal */
+  .reveal { opacity: 0; transform: translateY(20px); transition: opacity .7s ease, transform .7s ease; }
+  .reveal.visible { opacity: 1; transform: none; }
+
+  @media (max-width: 900px) {
+    .hero, .about-grid { grid-template-columns: 1fr; }
+    .hero { padding: 80px 24px 70px; }
+    .skills-grid, .projects-grid { grid-template-columns: 1fr 1fr; }
+    .cert-grid { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 640px) {
+    .nav-links { display: none; position: absolute; top: 64px; left: 0; right: 0; flex-direction: column; gap: 0; background: var(--bg); border-bottom: 1px solid var(--border); }
+    .nav-links.open { display: flex; }
+    .nav-links a { display: block; padding: 14px 24px; }
+    .menu-btn { display: block; }
+    .skills-grid, .projects-grid { grid-template-columns: 1fr; }
+    section { padding: 72px 0; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before { animation: none !important; transition: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="container nav-inner">
+    <a href="#top" class="logo">Harshitaa M S</a>
+    <button class="menu-btn" aria-label="Menu" onclick="document.querySelector('.nav-links').classList.toggle('open')">Menu</button>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#certifications">Certifications</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header id="top" class="container hero">
+  <div>
+    <div class="status"><span class="dot"></span>AI Engineer · Accenture</div>
+    <h1>I build <span class="grad">AI agents</span> that do real work.</h1>
+    <p class="lead">Multi-agent systems, RAG pipelines and LLM-powered workflows in Python, from the first prompt through to production.</p>
+    <div class="cta">
+      <a href="#projects" class="btn btn-primary">See my work</a>
+      <a href="#contact" class="btn btn-ghost">Get in touch</a>
+    </div>
+  </div>
+
+</header>
+
+<section id="about">
+  <div class="container">
+    <div class="eyebrow">// about</div>
+    <h2>Hi, I'm Harshitaa M S.</h2>
+    <div class="about-grid">
+      <div class="reveal">
+        <p>I'm an <strong>AI Engineer</strong> who designs and builds AI agents and multi-agent systems with Python and large language models.</p>
+        <p>At Accenture I built a <strong>10-agent system</strong> that monitors Azure infrastructure, reasons about optimisation opportunities with an LLM policy layer, and carries approved actions all the way through to execution, with humans in the loop where the risk calls for it.</p>
+        <p>I work across RAG pipelines, the Model Context Protocol, prompt engineering and LLM evaluation, and I've integrated OpenAI, Anthropic and Gemini models into end-to-end applications. I'm a <strong>Claude Certified Architect, Developer and Associate</strong>.</p>
+      </div>
+      <div class="stats reveal">
+        <div class="stat"><b>2+</b><small>Years of experience</small></div>
+        <div class="stat"><b>10</b><small>Agents in a production AI system</small></div>
+        <div class="stat"><b>3</b><small>Anthropic Claude certifications</small></div>
+        <div class="stat"><b>2nd</b><small>INTEL oneAPI Hackathon</small></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="container">
+    <div class="eyebrow">// stack</div>
+    <h2>What I build with.</h2>
+    <div class="skills-grid">
+      <div class="skill-card reveal">
+        <h3><span class="idx">01</span>Agents &amp; LLMs</h3>
+        <div class="tags"><span class="tag">Multi-Agent Systems</span><span class="tag">Agent Orchestration</span><span class="tag">RAG</span><span class="tag">Prompt Engineering</span><span class="tag">LLM Evaluation</span><span class="tag">Fine-tuning</span><span class="tag">Human-in-the-Loop</span></div>
+      </div>
+      <div class="skill-card reveal">
+        <h3><span class="idx">02</span>Frameworks &amp; Protocols</h3>
+        <div class="tags"><span class="tag">LangChain</span><span class="tag">Hugging Face</span><span class="tag">MCP</span><span class="tag">A2A Protocol</span></div>
+      </div>
+      <div class="skill-card reveal">
+        <h3><span class="idx">03</span>LLM APIs</h3>
+        <div class="tags"><span class="tag">Anthropic (Claude)</span><span class="tag">OpenAI</span><span class="tag">Azure OpenAI</span><span class="tag">Google Gemini</span></div>
+      </div>
+      <div class="skill-card reveal">
+        <h3><span class="idx">04</span>Backend &amp; Data</h3>
+        <div class="tags"><span class="tag">Python</span><span class="tag">SQL</span><span class="tag">FastAPI</span><span class="tag">REST APIs</span><span class="tag">ChromaDB</span><span class="tag">Embeddings</span><span class="tag">Semantic Retrieval</span></div>
+      </div>
+      <div class="skill-card reveal">
+        <h3><span class="idx">05</span>ML Foundations</h3>
+        <div class="tags"><span class="tag">Model Selection</span><span class="tag">Evaluation</span><span class="tag">MLOps</span><span class="tag">Model Deployment</span><span class="tag">OpenCV</span></div>
+      </div>
+      <div class="skill-card reveal">
+        <h3><span class="idx">06</span>Cloud &amp; DevOps</h3>
+        <div class="tags"><span class="tag">Microsoft Azure</span><span class="tag">Azure DevOps</span><span class="tag">Terraform</span><span class="tag">Jenkins CI/CD</span><span class="tag">Git</span><span class="tag">Pytest</span><span class="tag">Playwright</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="container">
+    <div class="eyebrow">// experience</div>
+    <h2>Where I've worked.</h2>
+    <div class="timeline">
+      <div class="job current reveal">
+        <div class="job-head">
+          <h3>Software Engineer · <span>Accenture</span></h3>
+          <div class="when">Nov 2024 – Present · Bangalore</div>
+        </div>
+        <div class="featured">
+          <ul>
+            <li>Built a 10-agent AI system that continuously monitors Azure VMs, disks and snapshots, establishing real-time utilisation baselines across CPU, memory, disk and network.</li>
+            <li>Designed an LLM-powered analysis and policy layer that generates optimisation recommendations with reasoning and confidence scores, auto-approving low-risk actions and routing higher-risk ones to resource owners.</li>
+            <li>Engineered the end-to-end approval-to-execution workflow: automated email approvals, maintenance-window scheduling and a job execution engine, backed by a shared database tracking inventory, metrics, approvals and jobs.</li>
+          </ul>
+          <div class="tags"><span class="tag">Python</span><span class="tag">Multi-Agent</span><span class="tag">Azure</span><span class="tag">LLMs</span><span class="tag">Human-in-the-Loop</span></div>
+        </div>
+      </div>
+      <div class="job reveal">
+        <div class="job-head">
+          <h3>Software Engineer · <span>Nanoheal</span></h3>
+          <div class="when">Sep 2024 – Nov 2024 · Bangalore</div>
+        </div>
+        <ul>
+          <li>Designed test cases and performed end-to-end testing with Playwright and Python (Pytest), working with developers to validate and resolve bugs and improve product reliability.</li>
+        </ul>
+        <div class="tags" style="margin-top:14px"><span class="tag">Playwright</span><span class="tag">Python</span><span class="tag">Pytest</span></div>
+      </div>
+      <div class="job reveal">
+        <div class="job-head">
+          <h3>Software Engineer Intern · <span>Zscaler</span></h3>
+          <div class="when">Mar 2024 – Aug 2024 · Bangalore</div>
+        </div>
+        <ul>
+          <li>Developed Python and Playwright automation test scripts for a React migration project, and performed REST API testing for backend services.</li>
+          <li>Supported Jenkins CI/CD pipelines for smooth integration and deployment workflows.</li>
+        </ul>
+        <div class="tags" style="margin-top:14px"><span class="tag">Python</span><span class="tag">Pytest</span><span class="tag">Playwright</span><span class="tag">React</span><span class="tag">REST APIs</span><span class="tag">Jenkins CI/CD</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="container">
+    <div class="eyebrow">// projects</div>
+    <h2>Things I've built.</h2>
+    <p class="sub">From production agent systems to RAG pipelines and generative 3D.</p>
+    <div class="projects-grid">
+      <div class="project reveal">
+        <div class="kind">01 / MULTI-AGENT SYSTEM</div>
+        <h3>Azure Optimisation Agents</h3>
+        <p>Ten cooperating agents that monitor cloud resources, reason about savings with an LLM policy layer, and execute approved changes inside maintenance windows.</p>
+        <div class="tags"><span class="tag">Python</span><span class="tag">LLMs</span><span class="tag">Azure</span></div>
+      </div>
+      <div class="project reveal">
+        <div class="kind">02 / RAG</div>
+        <h3>Document Q&amp;A Pipeline</h3>
+        <p>Ingests PDF and text documents and answers natural-language questions with source citations. Covers the full flow: chunking, embedding, vector storage, retrieval and prompt augmentation.</p>
+        <div class="tags"><span class="tag">Gemini API</span><span class="tag">ChromaDB</span><span class="tag">Python</span></div>
+      </div>
+      <div class="project reveal">
+        <div class="kind">03 / GENERATIVE AI</div>
+        <h3>3D-Viz AI</h3>
+        <p>A web app that uses Stable Diffusion to generate 2D images and 3D models, with AR visualisation, secure authentication and OBJ/PLY model downloads.</p>
+        <div class="tags"><span class="tag">Stable Diffusion</span><span class="tag">AR</span><span class="tag">3D</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="certifications">
+  <div class="container">
+    <div class="eyebrow">// credentials</div>
+    <h2>Certifications &amp; awards.</h2>
+    <div class="cert-grid">
+      <div class="cert-box reveal">
+        <h3>Certifications</h3>
+        <div class="cert-item"><div class="ic">✦</div><div><b>Claude Certified Architect – Foundations</b><small>Anthropic</small></div></div>
+        <div class="cert-item"><div class="ic">✦</div><div><b>Claude Certified Developer – Foundations</b><small>Anthropic</small></div></div>
+        <div class="cert-item"><div class="ic">✦</div><div><b>Claude Certified Associate – Foundations</b><small>Anthropic</small></div></div>
+        <div class="cert-item"><div class="ic">☁</div><div><b>Azure Administrator (AZ-104)</b><small>Microsoft</small></div></div>
+        <div class="cert-item"><div class="ic">☁</div><div><b>Azure Fundamentals (AZ-900)</b><small>Microsoft</small></div></div>
+      </div>
+      <div class="cert-box reveal">
+        <h3>Awards &amp; Education</h3>
+        <div class="cert-item"><div class="ic">🏆</div><div><b>2nd Place, INTEL oneAPI Hackathon</b><small>Hack2Skill</small></div></div>
+        <div class="cert-item"><div class="ic">🏆</div><div><b>Finalist, Gen AI Buildathon</b><small>Hack2Skill</small></div></div>
+        <div class="cert-item"><div class="ic">🏆</div><div><b>Best Outgoing Student (Female) 2024</b><small>Sona College of Technology</small></div></div>
+        <div class="cert-item"><div class="ic">📄</div><div><b>Smart Mirror-Based Raspberry Pi 4 for Home Automation</b><small>Publication</small></div></div>
+        <div class="cert-item"><div class="ic">🎓</div><div><b>B.Tech, Information Technology · CGPA 8.95</b><small>Sona College of Technology, Salem · 2020 – 2024</small></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="contact">
+  <div class="container">
+    <div class="eyebrow">// contact</div>
+    <h2>Let's build something <span style="color:var(--accent)">intelligent.</span></h2>
+    <p class="sub">I'm open to AI engineering roles and interesting agent problems. The fastest way to reach me is email.</p>
+    <div class="cta">
+      <a href="mailto:harshitaams@gmail.com" class="btn btn-primary">Email me</a>
+      <a href="tel:+919384793127" class="btn btn-ghost">Call me</a>
+      <a href="https://linkedin.com/in/harshitaa-m-s" target="_blank" rel="noopener" class="btn btn-ghost">LinkedIn ↗</a>
+    </div>
+    <div class="mail"><a href="mailto:harshitaams@gmail.com">harshitaams@gmail.com</a> &nbsp;·&nbsp; <a href="tel:+919384793127">+91 93847 93127</a></div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <span>© <span id="yr"></span> Harshitaa M S</span>
+    <span>Built with HTML, CSS and a few agents' worth of curiosity.</span>
+  </div>
+</footer>
+
+<script>
+  document.getElementById("yr").textContent = new Date().getFullYear();
+
+  // scroll reveal
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add("visible"); io.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+
+  // close mobile menu on click
+  document.querySelectorAll(".nav-links a").forEach(a => a.addEventListener("click", () => document.querySelector(".nav-links").classList.remove("open")));
+</script>
+</body>
+</html>
